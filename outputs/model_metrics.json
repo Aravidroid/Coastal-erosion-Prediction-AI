@@ -1,0 +1,53 @@
+{
+  "metrics": {
+    "RMSE": 0.22961549547753307,
+    "MAE": 0.15478075481519776,
+    "R2_Score": 0.9994827391608502
+  },
+  "feature_importance": [
+    {
+      "feature": "intensity",
+      "importance": 0.731648862361908
+    },
+    {
+      "feature": "WIND_KTS",
+      "importance": 0.14704492688179016
+    },
+    {
+      "feature": "long_abs",
+      "importance": 0.03364747762680054
+    },
+    {
+      "feature": "PRESSURE",
+      "importance": 0.026979409158229828
+    },
+    {
+      "feature": "LAT",
+      "importance": 0.02272593230009079
+    },
+    {
+      "feature": "LONG",
+      "importance": 0.021953267976641655
+    },
+    {
+      "feature": "lat_abs",
+      "importance": 0.00882416870445013
+    },
+    {
+      "feature": "wind_pressure_ratio",
+      "importance": 0.006089676637202501
+    },
+    {
+      "feature": "year",
+      "importance": 0.0009650672436691821
+    },
+    {
+      "feature": "month",
+      "importance": 0.00012110651732655242
+    },
+    {
+      "feature": "basin_encoded",
+      "importance": 0.0
+    }
+  ]
+}

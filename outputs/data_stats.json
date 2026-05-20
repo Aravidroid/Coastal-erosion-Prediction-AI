@@ -1,0 +1,18 @@
+{
+  "total_records": 59228,
+  "features_count": 24,
+  "erosion_risk_mean": 33.80059802795975,
+  "erosion_risk_max": 84.38,
+  "wind_kts_mean": 54.726801512798,
+  "pressure_mean": 996.450361315594,
+  "intensity_distribution": {
+    "2": 24286,
+    "1": 14416,
+    "3": 10658,
+    "4": 4685,
+    "5": 2607,
+    "6": 1445,
+    "0": 942,
+    "7": 189
+  }
+}

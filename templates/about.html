@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="about-container">
+    <section class="about-header">
+        <h1>About Coastal Erosion Prediction System</h1>
+        <p>An advanced AI-powered platform for analyzing tropical storm tracks and predicting coastal erosion risk</p>
+    </section>
+
+    <section class="about-content">
+        <div class="about-card">
+            <h2>🎯 Project Overview</h2>
+            <p>The Coastal Erosion Prediction System is a machine learning-based web application designed to predict erosion risk from tropical cyclone data. It combines historical storm track analysis with advanced feature engineering to provide accurate risk assessments for coastal areas.</p>
+        </div>
+
+        <div class="about-card">
+            <h2>🔧 Technology Stack</h2>
+            <ul class="tech-list">
+                <li><strong>Backend:</strong> Flask (Python web framework)</li>
+                <li><strong>Data Processing:</strong> Dask (distributed data processing)</li>
+                <li><strong>ML Model:</strong> XGBoost (gradient boosting regressor)</li>
+                <li><strong>Visualization:</strong> Plotly & Matplotlib</li>
+                <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+                <li><strong>Data Science:</strong> Pandas, NumPy, Scikit-learn</li>
+            </ul>
+        </div>
+
+        <div class="about-card">
+            <h2>📊 Model Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Wind-Pressure Relationship</h3>
+                    <p>Captures the correlation between wind speed and atmospheric pressure</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Geographic Proximity</h3>
+                    <p>Evaluates storm location relative to coastal regions</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Storm Category Encoding</h3>
+                    <p>Classifies storms from tropical depressions to category 5 hurricanes</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Temporal Features</h3>
+                    <p>Incorporates seasonal and yearly patterns in storm activity</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Basin Encoding</h3>
+                    <p>Accounts for regional characteristics of different ocean basins</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Distance Metrics</h3>
+                    <p>Calculates storm trajectory and movement patterns</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <h2>📈 Model Performance</h2>
+            <p>The XGBoost model achieves high accuracy in predicting erosion risk using the following metrics:</p>
+            <table class="metrics-table">
+                <tr>
+                    <td><strong>Root Mean Squared Error (RMSE)</strong></td>
+                    <td>Measures prediction error magnitude</td>
+                </tr>
+                <tr>
+                    <td><strong>Mean Absolute Error (MAE)</strong></td>
+                    <td>Average deviation from actual values</td>
+                </tr>
+                <tr>
+                    <td><strong>R² Score</strong></td>
+                    <td>Coefficient of determination (0-1 scale)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="about-card">
+            <h2>🌊 Erosion Risk Scoring</h2>
+            <p>The erosion risk score (0-100) is computed based on:</p>
+            <ul class="risk-factors">
+                <li><strong>Wind Speed (35%):</strong> Higher wind speeds increase coastal impact</li>
+                <li><strong>Atmospheric Pressure (30%):</strong> Lower pressure indicates stronger storms</li>
+                <li><strong>Latitude Proximity (20%):</strong> Nearness to vulnerable coastal latitudes</li>
+                <li><strong>Longitude Proximity (15%):</strong> Proximity to populated coastal areas</li>
+            </ul>
+        </div>
+
+        <div class="about-card">
+            <h2>🔄 Data Processing Pipeline</h2>
+            <ol class="pipeline-steps">
+                <li><strong>Data Loading:</strong> Uses Dask for distributed processing of cyclone track data</li>
+                <li><strong>Preprocessing:</strong> Handles missing values and data normalization</li>
+                <li><strong>Feature Engineering:</strong> Creates 11 relevant features from raw data</li>
+                <li><strong>Model Training:</strong> Trains XGBoost with 200 estimators on 80% of data</li>
+                <li><strong>Evaluation:</strong> Validates on 20% test set with multiple metrics</li>
+                <li><strong>Deployment:</strong> Flask API serves predictions in real-time</li>
+            </ol>
+        </div>
+
+        <div class="about-card">
+            <h2>📁 Project Structure</h2>
+            <pre class="code-block">Coastal Erosion Prediction/
+├── data/
+│   └── Historical_Tropical_Storm_Tracks.csv
+├── models/
+│   ├── erosion_model.pkl
+│   └── erosion_model_scaler.pkl
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── main.js
+├── templates/
+│   ├── base.html
+│   ├── dashboard.html
+│   ├── about.html
+│   └── error.html
+├── src/
+├── outputs/
+│   ├── processed_data.csv
+│   ├── data_stats.json
+│   └── model_metrics.json
+├── preprocessing.py
+├── train_model.py
+├── app.py
+├── requirements.txt
+└── README.md</pre>
+        </div>
+
+        <div class="about-card">
+            <h2>🚀 Quick Start</h2>
+            <pre class="code-block">
+# Install dependencies
+pip install -r requirements.txt
+
+# Run preprocessing
+python preprocessing.py
+
+# Train the model
+python train_model.py
+
+# Start the Flask app
+python app.py
+
+# Open browser at http://localhost:5000
+            </pre>
+        </div>
+    </section>
+</div>
+
+<style>
+    .about-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .about-header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding: 30px 0;
+        border-bottom: 2px solid var(--primary);
+    }
+
+    .about-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .about-card {
+        background: white;
+        border-left: 4px solid var(--primary);
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .about-card h2 {
+        color: var(--primary);
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    .tech-list, .risk-factors {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .tech-list li, .risk-factors li {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .tech-list li:last-child, .risk-factors li:last-child {
+        border-bottom: none;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .feature-item {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 6px;
+        border: 1px solid #dee2e6;
+    }
+
+    .feature-item h3 {
+        margin-top: 0;
+        color: var(--primary);
+        font-size: 1.1em;
+    }
+
+    .metrics-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    .metrics-table tr {
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .metrics-table td {
+        padding: 12px;
+    }
+
+    .metrics-table tr:nth-child(odd) {
+        background: #f8f9fa;
+    }
+
+    .pipeline-steps {
+        margin-top: 15px;
+        padding-left: 20px;
+    }
+
+    .pipeline-steps li {
+        margin: 10px 0;
+    }
+
+    .code-block {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 0.95em;
+    }
+</style>
+{% endblock %}

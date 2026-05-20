@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Coastal Erosion Prediction System</h1>
+        <p>Advanced AI-powered analysis of tropical storm tracks and erosion risk assessment</p>
+    </section>
+
+    <!-- Key Metrics Section -->
+    <section class="metrics-section">
+        <h2>Key Metrics Overview</h2>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">{{ stats.total_records }}</div>
+                <div class="metric-label">Total Storm Records</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">{{ "%.1f"|format(stats.avg_risk_score) }}</div>
+                <div class="metric-label">Avg Risk Score</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">{{ stats.high_risk_count }}</div>
+                <div class="metric-label">High Risk Events</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">{{ "%.1f"|format(stats.avg_wind_speed) }}</div>
+                <div class="metric-label">Avg Wind Speed (kts)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Performance Section -->
+    <section class="model-performance">
+        <h2>Model Performance Metrics</h2>
+        <div class="performance-grid">
+            <div class="performance-card">
+                <div class="performance-label">RMSE</div>
+                <div class="performance-value">{{ "%.4f"|format(metrics.RMSE) }}</div>
+                <p class="performance-desc">Root Mean Squared Error</p>
+            </div>
+            <div class="performance-card">
+                <div class="performance-label">MAE</div>
+                <div class="performance-value">{{ "%.4f"|format(metrics.MAE) }}</div>
+                <p class="performance-desc">Mean Absolute Error</p>
+            </div>
+            <div class="performance-card">
+                <div class="performance-label">R² Score</div>
+                <div class="performance-value">{{ "%.4f"|format(metrics.R2_Score) }}</div>
+                <p class="performance-desc">Coefficient of Determination</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualizations Section -->
+    <section class="visualizations">
+        <h2>Data Analysis & Insights</h2>
+        
+        <div class="viz-grid">
+            <div class="viz-card">
+                <h3>Erosion Risk Distribution</h3>
+                <div class="plot-container">
+                    {{ plots.risk_distribution|safe }}
+                </div>
+            </div>
+
+            <div class="viz-card">
+                <h3>Wind Speed vs Risk Score</h3>
+                <div class="plot-container">
+                    {{ plots.wind_vs_risk|safe }}
+                </div>
+            </div>
+
+            <div class="viz-card">
+                <h3>Geographic Distribution</h3>
+                <div class="plot-container">
+                    {{ plots.geographic|safe }}
+                </div>
+            </div>
+
+            <div class="viz-card">
+                <h3>Storm Intensity Distribution</h3>
+                <div class="plot-container">
+                    {{ plots.intensity_distribution|safe }}
+                </div>
+            </div>
+
+            <div class="viz-card">
+                <h3>Temporal Trend</h3>
+                <div class="plot-container">
+                    {{ plots.temporal_trend|safe }}
+                </div>
+            </div>
+
+            <div class="viz-card">
+                <h3>Feature Importance</h3>
+                <div class="plot-container">
+                    {{ plots.feature_importance|safe }}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section class="predictor-section" id="predictor">
+        <h2>Erosion Risk Predictor</h2>
+        <div class="predictor-card">
+            <form id="predictionForm" class="prediction-form">
+                <div class="form-group">
+                    <label for="wind_kts">Wind Speed (knots)</label>
+                    <input type="number" id="wind_kts" name="wind_kts" min="0" max="200" value="75" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pressure">Pressure (mb)</label>
+                    <input type="number" id="pressure" name="pressure" min="850" max="1050" value="980" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="latitude">Latitude</label>
+                    <input type="number" id="latitude" name="latitude" min="-60" max="60" step="0.1" value="20.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="longitude">Longitude</label>
+                    <input type="number" id="longitude" name="longitude" min="-180" max="180" step="0.1" value="-120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="month">Month</label>
+                    <select id="month" name="month" required>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8" selected>August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Year</label>
+                    <input type="number" id="year" name="year" min="2000" max="2030" value="2024" required>
+                </div>
+
+                <button type="submit" class="predict-btn">Predict Risk</button>
+            </form>
+
+            <div id="predictionResult" class="prediction-result hidden">
+                <div id="riskIndicator" class="risk-indicator"></div>
+                <div id="riskDetails" class="risk-details"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Prediction form handler
+    document.getElementById('predictionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(e.target);
+        const data = {
+            wind_kts: formData.get('wind_kts'),
+            pressure: formData.get('pressure'),
+            latitude: formData.get('latitude'),
+            longitude: formData.get('longitude'),
+            month: formData.get('month'),
+            year: formData.get('year'),
+            intensity: 2,
+            wind_pressure_ratio: 0,
+            basin: 1
+        };
+
+        try {
+            const response = await fetch('/api/predict', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                displayPrediction(result);
+            } else {
+                alert('Prediction failed: ' + result.error);
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        }
+    });
+
+    function displayPrediction(result) {
+        const resultDiv = document.getElementById('predictionResult');
+        const indicator = document.getElementById('riskIndicator');
+        const details = document.getElementById('riskDetails');
+
+        indicator.innerHTML = `
+            <div class="risk-box" style="border-color: ${result.color}; background: ${result.color}20;">
+                <div class="risk-score">${result.prediction.toFixed(2)}</div>
+                <div class="risk-text">${result.risk_level} Risk</div>
+            </div>
+        `;
+
+        details.innerHTML = `
+            <p><strong>Prediction:</strong> ${result.prediction.toFixed(2)}/100</p>
+            <p><strong>Risk Level:</strong> <span style="color: ${result.color}; font-weight: bold;">${result.risk_level}</span></p>
+            <p class="risk-description">${getRiskDescription(result.risk_level)}</p>
+        `;
+
+        resultDiv.classList.remove('hidden');
+    }
+
+    function getRiskDescription(level) {
+        const descriptions = {
+            'Low': 'Low erosion risk - Minimal coastal impact expected.',
+            'Medium': 'Moderate erosion risk - Standard precautions recommended.',
+            'High': 'High erosion risk - Enhanced protective measures required.'
+        };
+        return descriptions[level] || '';
+    }
+</script>
+{% endblock %}

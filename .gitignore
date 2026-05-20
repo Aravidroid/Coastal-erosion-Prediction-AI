@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Model files (optional if too large)
+models/*.pkl
+
+# Output files (optional)
+outputs/*.csv
+
+data/*.csv
+
+# System files
+.DS_Store
+Thumbs.db
